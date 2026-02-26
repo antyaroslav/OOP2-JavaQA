@@ -3,16 +3,18 @@ package javamaven;
 public class Radio {
     private int currentStation;
     private int currentVolume;
-
+    private int maxStations;
 
     public Radio() {
+        this.maxStations = 10;
         this.currentStation = 0;
         this.currentVolume = 0;
     }
 
-    public Radio(int initialStation, int initialVolume) {
-        setStation(initialStation);
-        setVolume(initialVolume);
+    public Radio(int maxStations) {
+        this.maxStations = maxStations;
+        this.currentStation = 0;
+        this.currentVolume = 0;
     }
 
     public int getCurrentStation() {
@@ -23,9 +25,13 @@ public class Radio {
         return currentVolume;
     }
 
+    public int getMaxStations() {
+        return maxStations;
+    }
+
     public void next() {
-        if (currentStation < 9) {
-            currentStation++;
+        if (currentStation < maxStations - 1) {
+            currentStation = currentStation + 1;
         } else {
             currentStation = 0;
         }
@@ -33,27 +39,27 @@ public class Radio {
 
     public void prev() {
         if (currentStation > 0) {
-            currentStation--;
+            currentStation = currentStation - 1;
         } else {
-            currentStation = 9;
+            currentStation = maxStations - 1;
         }
     }
 
     public void setStation(int station) {
-        if (station >= 0 && station <= 9) {
+        if (station >= 0 && station < maxStations) {
             currentStation = station;
         }
     }
 
     public void increaseVolume() {
         if (currentVolume < 100) {
-            currentVolume++;
+            currentVolume = currentVolume + 1;
         }
     }
 
     public void decreaseVolume() {
         if (currentVolume > 0) {
-            currentVolume--;
+            currentVolume = currentVolume - 1;
         }
     }
 
